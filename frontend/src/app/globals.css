@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../../node_modules/shadcn/dist/tailwind.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold-50: #fffdf5;
+  --color-gold-100: #fef7d9;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #d97706;
+  --color-gold-600: #b45309;
+
+  --color-sand-50: #fafaf9;
+  --color-sand-100: #f5f5f4;
+  --color-sand-200: #e7e5e4;
+  --color-sand-300: #d6d3d1;
+  --color-sand-400: #a8a29e;
+  --color-sand-500: #78716c;
+
+  --color-ink-900: #0c0a09;
+  --color-ink-950: #030202;
+
+  --color-terra-500: #c1654a;
+
+  --color-verified: #10b981;
+  --color-inferred: #f59e0b;
+  --color-speculative: #ef4444;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    --background: 98% 0.005 90; /* Warm White #FAF9F6 */
+    --foreground: 20% 0.05 260; /* Navy #14213D */
+    --primary: 55% 0.15 40; /* Terracotta #C1654A */
+    --primary-foreground: 98% 0.005 90;
+    --secondary: 85% 0.05 90; /* Sand #E4D5B7 */
+    --secondary-foreground: 20% 0.05 260;
+    --accent: 70% 0.15 90; /* Gold #C9A227 */
+    --accent-foreground: 20% 0.05 260;
+    --muted: 90% 0.02 90;
+    --muted-foreground: 45% 0.02 90;
+    --card: 98% 0.005 90;
+    --card-foreground: 20% 0.05 260;
+    --popover: 98% 0.005 90;
+    --popover-foreground: 20% 0.05 260;
+    --border: 85% 0.05 90;
+    --input: 85% 0.05 90;
+    --ring: 70% 0.15 90;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 12% 0.02 260; /* deep navy #0a0f1a */
+    --foreground: 98% 0.005 90; /* Warm White #FAF9F6 */
+    --primary: 70% 0.15 90; /* Gold #C9A227 */
+    --primary-foreground: 12% 0.02 260;
+    --secondary: 20% 0.02 90; /* dark stone #2a2520 */
+    --secondary-foreground: 98% 0.005 90;
+    --accent: 55% 0.15 40; /* Terracotta #C1654A */
+    --accent-foreground: 98% 0.005 90;
+    --muted: 20% 0.02 260;
+    --muted-foreground: 70% 0.02 90;
+    --card: 15% 0.02 260;
+    --card-foreground: 98% 0.005 90;
+    --popover: 15% 0.02 260;
+    --popover-foreground: 98% 0.005 90;
+    --border: 20% 0.02 260;
+    --input: 20% 0.02 260;
+    --ring: 55% 0.15 40;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground scroll-smooth;
+  }
+}
+
+@layer utilities {
+  .text-heritage-gold {
+    color: oklch(70% 0.15 90);
+  }
+  .glass-effect {
+    @apply bg-background/60 backdrop-blur-md border border-border/50;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary-foreground/20 rounded-full hover:bg-secondary-foreground/40 transition-colors;
+  }
+
+  /* Leaflet Popup Customization */
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+  .leaflet-popup-tip {
+    border-top: 1px solid #e5e7eb;
+    border-left: 1px solid #e5e7eb;
+  }
+}
